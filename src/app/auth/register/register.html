@@ -1,0 +1,26 @@
+<div class="auth-card">
+
+  <h2>Create Account</h2>
+
+  <form [formGroup]="registerForm" (ngSubmit)="onRegister()">
+
+    <input type="text" formControlName="name" placeholder="Full Name" />
+
+    <input type="email" formControlName="email" placeholder="Email" />
+
+    <input type="password" formControlName="password" placeholder="Password" />
+
+    <select formControlName="role">
+      <option value="USER">User</option>
+      <option value="ADMIN">Admin</option>
+    </select>
+
+    <button type="submit" [disabled]="loading">
+      {{ loading ? 'Creating Account...' : 'Register' }}
+    </button>
+
+  </form>
+
+  <button class="back-btn" routerLink="/login">← Back to Login</button>
+
+</div>

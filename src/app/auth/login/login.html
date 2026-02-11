@@ -1,0 +1,23 @@
+<div class="auth-card">
+  <h2>Login</h2>
+
+  <form [formGroup]="loginForm" (ngSubmit)="onLogin()">
+
+    <input type="email" formControlName="email" placeholder="Enter Email" />
+
+    <input type="password" formControlName="password" placeholder="Enter Password" />
+
+    <button type="submit" [disabled]="loading">
+      {{ loading ? 'Logging in...' : 'Login' }}
+    </button>
+
+  </form>
+
+  <div class="link">
+    <a routerLink="/register">Create Account</a>
+  </div>
+
+  <div class="link">
+    <a routerLink="/forgot-password">Forgot Password?</a>
+  </div>
+</div>
